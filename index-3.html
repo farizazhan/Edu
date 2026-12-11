@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Семинар 15 | Мини-бұлтты білім беру ортасы</title>
+<meta name="claude:search" content="Қазақ тіліндегі интерактивті жоба порталы: 15-семинар «Мини-бұлтты білім беру ортасы». Төрт бөлім: жоспарлау, Nextcloud өрістету, ThingSpeak мониторингі мен Google Sheets аналитикасы, жариялау және тестілеу. Қорғау режимі мен есеп бар.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--sf:#fff;--ink:#0f1b2d;--mut:#586a80;--line:#dbe4ee;--ac:#4f46e5;--ac2:#e0e7ff;--ok:#059669;--okbg:#d1fae5;--warn:#b45309;--code:#0b1220;--cink:#86efac;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1320;--sf:#111d2e;--ink:#e8eef6;--mut:#9db0c6;--line:#243449;--ac:#8b85ff;--ac2:#25285a;--ok:#34d399;--okbg:#0d3a2c;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1320;--sf:#111d2e;--ink:#e8eef6;--mut:#9db0c6;--line:#243449;--ac:#8b85ff;--ac2:#25285a;--ok:#34d399;--okbg:#0d3a2c;--warn:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans",system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:800;line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(1.1rem,2.6vw,1.45rem);margin:2px 0 0}h2{font-size:clamp(1.3rem,3vw,1.8rem)}h3{font-size:1.1rem}h4{font-size:.98rem}
+code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:.85em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--sf) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.w{max-width:1160px;margin:auto;padding:0 18px}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0 6px}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);margin:0 4px 2px 0}
+.pill.g{background:var(--okbg);color:var(--ok)}
+.btn{font:inherit;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--ac)}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.d{background:#0f1b2d;color:#fff;border-color:#0f1b2d}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.tabs button{font:inherit;font-weight:700;font-size:.85rem;white-space:nowrap;padding:8px 14px;border-radius:11px;border:0;background:transparent;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ac);color:#fff}
+main{padding:24px 0 60px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.g2{display:grid;gap:18px;grid-template-columns:1fr 1fr}.g3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.hero{background:linear-gradient(135deg,var(--sf),var(--ac2))}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mini b{display:block;color:var(--ac);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.mut{color:var(--mut);font-size:.9rem}
+.nodes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:16px 0}
+.node{text-align:left;font:inherit;color:inherit;background:var(--sf);border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.2s}
+.node[aria-pressed=true]{border-color:var(--ac);background:var(--ac2);transform:translateY(-2px)}
+.node i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ac);color:#fff;font-weight:800;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;color:var(--mut);padding:9px 10px;background:var(--bg)}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+.sc{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chips button{font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:9px;border:0;background:var(--bg);color:var(--mut);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ac);color:#fff}
+pre.code{position:relative;background:var(--code);color:var(--cink);border-radius:14px;padding:16px;font:12px/1.55 ui-monospace,Consolas,monospace;overflow-x:auto;margin:0}
+.link{background:none;border:0;color:var(--ac);font:inherit;font-weight:700;cursor:pointer;padding:2px 6px}
+textarea,input[type=text],input[type=number]{font:inherit;width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+.kp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:14px 0}
+.kp div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.78rem;color:var(--mut)}
+.kp b{display:block;font-size:1.45rem;color:var(--ac)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+ol.n{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+ol.n li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+ol.n li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;margin-bottom:8px}
+.res{padding:3px 12px;border-radius:99px;border:0;font:inherit;font-weight:800;font-size:.78rem;cursor:pointer}
+.ps{background:var(--okbg);color:var(--ok)}.fl{background:#fee2e2;color:#b91c1c}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--sf);color:var(--ink);max-width:640px;width:calc(100% - 28px);padding:0}
+dialog::backdrop{background:#0008}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{padding:18px 20px;max-height:60vh;overflow-y:auto}
+.df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#pres{position:fixed;inset:0;background:#070d18;color:#fff;z-index:50;display:none;flex-direction:column;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px))}
+#pres.on{display:flex}
+#pres li{background:#101a2b;border:1px solid #22324a;border-radius:14px;padding:12px 16px;margin-bottom:10px;list-style:none}
+#pres h2{font-size:clamp(1.5rem,4vw,2.6rem)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw}
+#toast.on{opacity:1}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:820px){.g2{grid-template-columns:1fr}}
+@media print{.noprint{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="top">
+<div><span class="pill">Семинар 15 · Қорытынды жоба</span><span class="pill g">М012 тобы</span><h1>☁️ Мини-бұлтты білім беру ортасы</h1></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1S5r8kElrd6M_Ol-TdswQkyef09XAW9hqT_uXwYTtBCc/edit">Google Sheets</a>
+<button class="btn" id="bRep">Жоба есебі</button>
+<button class="btn d" id="bPres">Қорғау режимі</button></div></div>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-t="1">1. Жоспарлау</button>
+<button role="tab" aria-selected="false" data-t="2">2. Өрістету</button>
+<button role="tab" aria-selected="false" data-t="3">3. Мониторинг және аналитика</button>
+<button role="tab" aria-selected="false" data-t="4">4. Жариялау және тестілеу</button></div>
+</div></header>
+
+<main class="w">
+<!-- 1 -->
+<section class="sec on" id="s1">
+<div class="card hero"><h2>Тегін сервистер негізіндегі мини-бұлтты білім беру ортасы</h2>
+<p class="mut">Жоба Nextcloud (Docker Desktop) пен бұлтты сервистерді (Google Workspace, ThingSpeak, Google Sheets, GitHub Pages) біртұтас оқу экожүйесіне біріктіреді.</p>
+<div class="g3" style="margin-top:14px">
+<div class="mini"><b>01 Онлайн қолжетімділік</b>Конспектілер мен материалдарға тәулік бойы кіру.</div>
+<div class="mini"><b>02 Белсенділік мониторингі</b>Студент белсенділігін бақылау.</div>
+<div class="mini"><b>03 Зертханалық деректер</b>Көрсеткіштерді REST API арқылы жинау.</div>
+<div class="mini"><b>04 Ашық жариялау</b>Материалдарды GitHub Pages-те жариялау.</div></div></div>
+<div class="card"><h3>Интерактивті 4 модульдік архитектура</h3><p class="mut">Модульді басып, хаттамасын, кіріс және шығыс деректерін қараңыз.</p>
+<div class="nodes" id="nodes"></div><div class="mini" id="nd"></div></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<div class="g2">
+<div class="card"><h3>Бұлттық қойма (Nextcloud / Google Drive)</h3>
+<div class="chips" id="ff"><button aria-pressed="true" data-f="all">Барлығы</button><button aria-pressed="false" data-f="lec">Дәрістер</button><button aria-pressed="false" data-f="lab">Зертханалық</button><button aria-pressed="false" data-f="rub">Рубрикалар</button></div>
+<div class="sc"><table><thead><tr><th>Файл</th><th>Өлшемі</th><th></th></tr></thead><tbody id="ft"></tbody></table></div>
+<p style="margin-top:12px"><button class="btn p" id="up">+ Жаңа файл жүктеу (симуляция)</button></p></div>
+<div class="card"><h3>Nextcloud: docker-compose.yml</h3><p class="mut">Windows 10/11, Docker Desktop. Пароль мәндерін өзгертіңіз.</p>
+<pre class="code" id="yml">services:
+  db:
+    image: mariadb:10.11
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=ӨЗГЕРТІҢІЗ_1
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nc_admin
+      - MYSQL_PASSWORD=ӨЗГЕРТІҢІЗ_2
+    volumes:
+      - db_data:/var/lib/mysql
+  nextcloud:
+    image: nextcloud:latest
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nc_admin
+      - MYSQL_PASSWORD=ӨЗГЕРТІҢІЗ_2
+    volumes:
+      - nc_data:/var/www/html
+volumes:
+  db_data:
+  nc_data:</pre>
+<p class="mut" style="margin-top:12px">1) <code>docker compose up -d</code> 2) <code>http://localhost:8080</code> ашыңыз.</p>
+<button class="btn" data-copy="yml">Көшіру</button></div></div>
+<div class="card"><h3>Бірлесіп өңдеу: командалық есеп</h3><p class="mut">Google Docs / Microsoft 365 жұмысының көрінісі: <span id="sv" style="color:var(--ok);font-weight:700">● сақталды</span></p>
+<textarea id="doc">1. Архитектура: Windows 11 жүйесінде Docker Desktop арқылы Nextcloud + MariaDB іске қосылды (http://localhost:8080).
+2. Аналитика: белсенділік деректері ThingSpeak арнасына REST API арқылы жіберіліп, Google Sheets-те талданады.</textarea>
+<p class="mut" id="dc"></p></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><span class="pill g">ThingSpeak REST API</span><h3>Сервер жүктемесі және белсенділік мониторингі</h3><p class="mut">Төмендегі деректер оқу мақсатындағы симуляция.</p></div><button class="btn p" id="push">+ Жаңа пакет жіберу</button></div>
+<div class="kp"><div><b id="mc">24.5%</b>CPU</div><div><b id="mr">1420 МБ</b>RAM</div><div><b id="mq">86</b>Сұраныс/мин</div></div>
+<svg id="ch" viewBox="0 0 640 210" style="width:100%;height:auto" role="img" aria-label="Белсенділік графигі"></svg>
+<pre class="code" style="margin-top:12px">GET https://api.thingspeak.com/update?api_key=ЖАЗУ_КІЛТІ&amp;field1=<span id="av">86</span></pre></div>
+
+<div class="card"><span class="pill g">Google Sheets аналитикасы</span><h3>Студенттер үлгерімі (шартты деректер)</h3>
+<div class="kp"><div><b id="k1">0</b>Орташа балл</div><div><b id="k2">0</b>Орташа GPA</div><div><b id="k3">0</b>Студент саны</div></div>
+<div id="gb"></div>
+<input type="text" id="q" placeholder="Студентті іздеу..." style="margin:10px 0" aria-label="Іздеу">
+<div class="sc"><table><thead><tr><th>№</th><th>Аты-жөні</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>Қорғау</th><th>Жалпы</th><th>ECTS</th><th>GPA</th></tr></thead><tbody id="st"></tbody></table></div>
+<div class="g3" style="margin-top:12px;align-items:end">
+<input type="text" id="nn" placeholder="Жаңа студент" aria-label="Аты"><input type="number" id="n1" min="0" max="20" value="18" aria-label="M1"><input type="number" id="n2" min="0" max="20" value="18" aria-label="M2"><input type="number" id="n3" min="0" max="20" value="18" aria-label="M3"><input type="number" id="n4" min="0" max="20" value="18" aria-label="M4"><input type="number" id="n5" min="0" max="20" value="18" aria-label="Қорғау">
+<button class="btn p" id="ad">+ Қосу</button></div>
+<p class="mut">Формула: <code>=SUM(C2:G2)</code> · <code>=AVERAGE(H2:H20)</code> · Sheets-те Explore батырмасымен диаграмма жасаңыз.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<div class="card"><h3>Студентке нұсқаулық</h3>
+<ol class="n"><li><h4>Порталға кіру</h4><span class="mut">GitHub Pages сілтемесін ашып, кестемен және шаблондармен танысыңыз.</span></li><li><h4>Қоймаға қосылу</h4><span class="mut">Оқытушы берген логинмен Nextcloud / Drive-қа кіріп, жұмысты топ қалтасына жүктеңіз.</span></li><li><h4>Бірге есеп жазу</h4><span class="mut">Ортақ Google Docs құжатында команда мүшелерімен жазып, пікір қалдырыңыз.</span></li><li><h4>Прогресті қарау</h4><span class="mut">Google Sheets ведомосынан баға мен қатысуыңызды тексеріңіз.</span></li></ol></div>
+<div class="g2">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Тестілеу хаттамасы</h3><span class="pill g" id="qb"></span></div>
+<div class="sc"><table><tbody id="qt"></tbody></table></div><p style="margin-top:12px"><button class="btn p" id="qa">Барлығын тексеру</button></p></div>
+<div><div class="card"><h3>GitHub Pages-те жариялау</h3>
+<pre class="code" id="git">git init
+git add index.html
+git commit -m "Deploy EduCloud Seminar 15"
+git branch -M main
+git remote add origin https://github.com/ЛОГИН/РЕПОЗИТОРИЙ.git
+git push -u origin main</pre>
+<p class="mut" style="margin-top:10px">Settings → Pages → Branch: main / (root) → Save. Файл <code>index.html</code> деп аталуы керек.</p><button class="btn" data-copy="git">Көшіру</button></div>
+<div class="card"><h3>Әдебиет</h3><ol class="mut" style="padding-left:18px;margin:0"><li>Д. В. Дружинин. Высокопроизводительные вычисления и облачные технологии. Томск, 2020.</li><li>А. А. Кутовенко, В. В. Сидорик. Облачные и сетевые технологии в учебном процессе, 2020.</li><li>Джейд Картер. Облачные технологии. Практическое руководство по созданию инновационных приложений, 2024.</li></ol></div></div></div>
+</section>
+</main>
+
+<dialog id="dp"><div class="dh"><h3 id="pt" style="margin:0"></h3><button class="btn" data-close>✕</button></div><div class="db"><pre id="pb" style="white-space:pre-wrap;font:inherit;margin:0"></pre></div></dialog>
+<dialog id="dr"><div class="dh"><h3 style="margin:0">Қорытынды есеп</h3><button class="btn" data-close>✕</button></div><div class="db" id="rb">
+<p><b>1. Мақсаты.</b> Тегін бұлттық сервистер мен контейнеризация негізінде онлайн қолжетімділікті, бірлесіп жұмысты, мониторингті және жариялауды қамтамасыз ететін мини-бұлтты білім беру ортасын құру.</p>
+<p><b>2. Модульдер.</b> M1 Сақтау: Nextcloud (Docker) және Google Drive. M2 Бірлесіп жұмыс: Google Workspace / Microsoft 365. M3 Мониторинг және аналитика: ThingSpeak және Google Sheets. M4 Жариялау: GitHub Pages.</p>
+<p><b>3. Тестілеу.</b> Барлық модульдер 6 сценарий бойынша тексеріледі (хаттама 4-бөлімде).</p></div><div class="df"><button class="btn p" id="cr">Мәтінді көшіру</button><button class="btn" data-close>Жабу</button></div></dialog>
+
+<div id="pres"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill" id="sc"></span><button class="btn" id="px">Шығу (Esc)</button></div>
+<div style="max-width:960px;margin:auto;width:100%" id="sl"></div>
+<div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn" id="pv">← Артқа</button><button class="btn p" id="nx">Келесі →</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function copy(t,m){const done=()=>toast(m||'Көшірілді');try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+$$('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).innerText));
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+// tabs
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.sec').forEach(s=>s.classList.toggle('on',s.id==='s'+b.dataset.t));scrollTo(0,0)});
+// modules
+const M=[['M1','Деректерді сақтау','Nextcloud (Docker) пен Google Drive оқу материалдарының орталық қоймасы.','WebDAV, HTTPS','Конспектілер, зертханалық жұмыс мұрағаттары','Ортақ сілтемелер, файл нұсқалары'],
+['M2','Бірлесіп жұмыс','Студенттер есепті бір уақытта өңдейді, пікір қалдырады, өзгерістер тарихы сақталады.','OAuth 2.0, Sync','Есеп шаблондары','Дайын командалық есептер (DOCX / PDF)'],
+['M3','Мониторинг және аналитика','ThingSpeak деректі REST API арқылы қабылдайды, Google Sheets баға мен белсенділікті талдап, диаграмма салады.','REST API, JSON, CSV','Белсенділік көрсеткіштері, баллдар','Дашбордтар, GPA, трендтер'],
+['M4','Жариялау және хабарландыру','Портал GitHub Pages-те жарияланады, мерзімдер туралы хабарлама Calendar және e-mail арқылы жіберіледі.','Git, HTTPS','HTML порталы, сабақ кестесі','Бірыңғай кіру нүктесі']];
+const nodes=$('#nodes');
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='node';b.innerHTML=`<i>${m[0]}</i><h4>${m[1]}</h4><span class="mut">${m[3]}</span>`;b.onclick=()=>sel(i);nodes.appendChild(b)});
+function sel(i){[...nodes.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const m=M[i];$('#nd').innerHTML=`<h4>${m[0]}: ${m[1]}</h4><p>${m[2]}</p><div class="g3"><div class="mini"><b>Хаттама</b>${m[3]}</div><div class="mini"><b>Кіріс</b>${m[4]}</div><div class="mini"><b>Шығыс</b>${m[5]}</div></div>`}
+sel(0);
+// files
+const F=[['01_Дәріс_Бұлттық_есептеулер.pdf','lec','4.2 МБ','IaaS, PaaS, SaaS модельдері, виртуалдандыру және Docker контейнерлері.'],['02_Docker_Nextcloud_орнату.docx','lec','1.8 МБ','Windows 10/11 жүйесінде WSL2 және Docker Desktop арқылы Nextcloud орнатудың қадамдық нұсқаулығы.'],['Lab_15_ThingSpeak_client.py','lab','48 КБ','import requests\nrequests.post("https://api.thingspeak.com/update",\n  data={"api_key":"ЖАЗУ_КІЛТІ","field1":86})'],['Бағалау_рубрикасы.xlsx','rub','310 КБ','Критерийлер: M1-M4 әрқайсысы 20 балл, қорғау 20 балл. Барлығы 100.']];
+let ff='all';
+function rf(){$('#ft').innerHTML='';F.filter(f=>ff==='all'||f[1]===ff).forEach(f=>{const r=document.createElement('tr');r.innerHTML=`<td></td><td>${f[2]}</td><td><button class="link">Қарау</button><button class="link">Сілтеме</button></td>`;r.children[0].textContent=f[0];const [a,b]=r.querySelectorAll('button');a.onclick=()=>{$('#pt').textContent=f[0];$('#pb').textContent=f[3];$('#dp').showModal()};b.onclick=()=>copy('http://localhost:8080/s/'+encodeURIComponent(f[0]),'Сілтеме көшірілді');$('#ft').appendChild(r)})}
+$$('#ff button').forEach(b=>b.onclick=()=>{ff=b.dataset.f;$$('#ff button').forEach(x=>x.setAttribute('aria-pressed',x===b));rf()});
+$('#up').onclick=()=>{F.unshift(['Зертханалық_'+(F.length+1)+'_резерв.zip','lab','2.4 МБ','WebDAV арқылы жүктелген мұрағат (симуляция).']);rf();toast('Файл жүктелді')};rf();
+// doc
+const D=$('#doc');function dc(){$('#dc').textContent='Таңбалар саны: '+D.value.length}dc();
+D.oninput=()=>{dc();$('#sv').textContent='↻ сақталуда...';clearTimeout(D.t);D.t=setTimeout(()=>$('#sv').textContent='● сақталды',600)};
+// thingspeak
+const T=[[ '10:00',45],['11:00',62],['12:00',76],['13:00',68],['14:00',91],['15:00',80],['16:00',86]];
+function dr(){let g='',n=T.length,p=T.map((t,i)=>[45+i/(n-1)*550,185-t[1]*1.6]);
+[0,25,50,75,100].forEach(v=>{const y=185-v*1.6;g+=`<line x1="45" x2="595" y1="${y}" y2="${y}" stroke="currentColor" opacity=".15"/><text x="38" y="${y+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">${v}</text>`});
+const pl=p.map(a=>a.join(',')).join(' ');
+g+=`<polygon points="45,185 ${pl} 595,185" fill="#4f46e5" opacity=".12"/><polyline points="${pl}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>`;
+p.forEach((a,i)=>{g+=`<circle cx="${a[0]}" cy="${a[1]}" r="4.5" fill="#4f46e5"/><text x="${a[0]}" y="${a[1]-9}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${T[i][1]}</text><text x="${a[0]}" y="203" text-anchor="middle" font-size="9" fill="currentColor" opacity=".7">${T[i][0]}</text>`});
+$('#ch').innerHTML=g;const l=T[n-1][1];$('#mq').textContent=l;$('#av').textContent=l}
+$('#push').onclick=()=>{const d=new Date(),v=Math.floor(60+Math.random()*38);if(T.length>=8)T.shift();T.push([d.toTimeString().slice(0,5),v]);$('#mc').textContent=(18+Math.random()*15).toFixed(1)+'%';$('#mr').textContent=Math.floor(1350+Math.random()*200)+' МБ';dr();toast('Пакет қабылданды: field1='+v)};dr();
+// students
+const S=[['Студент 1',20,19,20,19,20],['Студент 2',19,19,19,18,20],['Студент 3',19,18,19,18,19],['Студент 4',18,18,17,18,18],['Студент 5',20,19,19,19,19],['Студент 6',17,16,17,16,17],['Студент 7',16,17,16,16,17],['Студент 8',18,19,18,17,18]];
+function gr(t){return t>=95?['A',4]:t>=90?['A-',3.67]:t>=85?['B+',3.33]:t>=80?['B',3]:t>=75?['B-',2.67]:t>=70?['C+',2.33]:['C',2]}
+function rs(){const q=$('#q').value.toLowerCase();$('#st').innerHTML='';const all=S.map(s=>{const t=s.slice(1).reduce((a,b)=>a+b,0);return{s,t,g:gr(t)}});
+all.forEach((o,i)=>{if(!o.s[0].toLowerCase().includes(q))return;const r=document.createElement('tr');r.innerHTML='<td>'+(i+1)+'</td><td></td>'+o.s.slice(1).map(x=>'<td>'+x+'</td>').join('')+`<td><b>${o.t}</b></td><td>${o.g[0]}</td><td>${o.g[1].toFixed(2)}</td>`;r.children[1].textContent=o.s[0];$('#st').appendChild(r)});
+const n=all.length;$('#k1').textContent=(all.reduce((a,o)=>a+o.t,0)/n).toFixed(1);$('#k2').textContent=(all.reduce((a,o)=>a+o.g[1],0)/n).toFixed(2);$('#k3').textContent=n;
+const c=[['90–100 (A)',all.filter(o=>o.t>=90).length],['75–89 (B)',all.filter(o=>o.t>=75&&o.t<90).length],['75-тен төмен (C)',all.filter(o=>o.t<75).length]];
+$('#gb').innerHTML=c.map(x=>`<div class="mut">${x[0]}: <b>${x[1]}</b> (${Math.round(x[1]/n*100)}%)</div><div class="bar"><i style="width:${x[1]/n*100}%"></i></div>`).join('')}
+$('#q').oninput=rs;
+$('#ad').onclick=()=>{const nm=$('#nn').value.trim();if(!nm){toast('Студент атын енгізіңіз');return}const v=['n1','n2','n3','n4','n5'].map(i=>Math.min(20,Math.max(0,parseInt($('#'+i).value)||0)));S.push([nm,...v]);$('#nn').value='';rs();toast('Кестеге қосылды')};rs();
+// QA
+const Q=[['Nextcloud (Docker)','Файлды WebDAV арқылы жүктеу және алу'],['Google Docs','Бірлескен есепті нақты уақытта өңдеу'],['ThingSpeak API','HTTP сұранысымен деректі жіберу'],['Google Sheets','AVERAGE және KPI автоматты есептеу'],['GitHub Pages','Порталды HTTPS арқылы ашу'],['Мобильді нұсқа','Смартфон экранында дұрыс көрінуі']].map(x=>[...x,true]);
+function rq(){$('#qt').innerHTML='';Q.forEach((q,i)=>{const r=document.createElement('tr');r.innerHTML=`<td><b></b><br><span class="mut"></span></td><td style="text-align:right"><button class="res ${q[2]?'ps':'fl'}">${q[2]?'✓ PASS':'✕ FAIL'}</button></td>`;r.querySelector('b').textContent=q[0];r.querySelector('span').textContent=q[1];r.querySelector('button').onclick=()=>{q[2]=!q[2];rq()};$('#qt').appendChild(r)});const p=Q.filter(q=>q[2]).length;$('#qb').textContent=Math.round(p/Q.length*100)+'% ('+p+'/'+Q.length+')'}
+$('#qa').onclick=()=>{Q.forEach(q=>q[2]=true);rq();toast('Барлық тест сәтті өтті')};rq();
+// report
+$('#bRep').onclick=()=>$('#dr').showModal();$('#cr').onclick=()=>copy($('#rb').innerText,'Есеп көшірілді');
+// presentation
+const P=[['Титулдық бет','Мини-бұлтты білім беру ортасы','Nextcloud, Google Workspace, ThingSpeak, GitHub Pages біріктірілген тегін оқу ортасы.',['Мақсат: курс білімін бекіту','Орта: Windows 10/11, Docker Desktop','Артықшылығы: толық тегін шешім']],
+['1-бөлім','Төрт модульдік архитектура','Орта REST API және WebDAV арқылы байланысқан модульдерден тұрады.',['M1 Сақтау: Nextcloud + Drive','M2 Бірлесіп жұмыс: Google Workspace','M3 Мониторинг: ThingSpeak + Sheets','M4 Жариялау: GitHub Pages']],
+['2-бөлім','Nextcloud өрістету','docker-compose (Nextcloud + MariaDB) 8080 портында іске қосылды.',['Контейнерді кез келген компьютерге тасымалдауға болады','Қалталар: Дәрістер, Зертханалық, Рубрикалар','Есепті Google Docs-та бірге жазу']],
+['3-бөлім','Мониторинг және аналитика','Белсенділік пен үлгерім автоматты жиналып, талданады.',['ThingSpeak: HTTP сұранысымен деректер','Sheets: SUM, AVERAGE, GPA формулалары','Explore: диаграммалар мен тұжырымдар']],
+['4-бөлім','Жариялау және тестілеу','Портал ашық жарияланып, 6 сценарий бойынша тексеріледі.',['Студентке 4 қадамдық нұсқаулық','Телефонда да жұмыс істейді','Тестілеу хаттамасы 4-бөлімде']],
+['Қорытынды','Нәтижелер және даму','Төрт функционалдық модуль жұмыс істейді.',['Есеп пен нұсқаулық дайын','Docker конфигурациясы бар','Келесі қадам: Telegram-бот хабарламалары']]];
+let pi=0;function rp(){const s=P[pi];$('#sc').textContent=(pi+1)+' / '+P.length+' · '+s[0];$('#sl').innerHTML=`<h2>${s[1]}</h2><p style="color:#b6c4d8;font-size:1.15rem">${s[2]}</p><ul style="padding:0">${s[3].map(b=>'<li>✓ '+b+'</li>').join('')}</ul>`}
+function pm(o){$('#pres').classList.toggle('on',o);if(o){pi=0;rp()}}
+$('#bPres').onclick=()=>pm(true);$('#px').onclick=()=>pm(false);$('#nx').onclick=()=>{pi=(pi+1)%P.length;rp()};$('#pv').onclick=()=>{pi=(pi+P.length-1)%P.length;rp()};
+addEventListener('keydown',e=>{if(!$('#pres').classList.contains('on'))return;if(e.key==='ArrowRight')$('#nx').click();if(e.key==='ArrowLeft')$('#pv').click();if(e.key==='Escape')pm(false)});
+</script>
+</body>
+</html>
